@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vegetarian Diet Plan</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background-image:url("images/veg1.jpg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+min-height:100vh;
+}
+
+/* Header */
+.header{
+background:#111;
+color:white;
+padding:15px 40px;
+font-size:22px;
+text-align:center;
+}
+
+/* Main Container */
+.container{
+max-width:900px;
+margin:40px auto;
+background:rgb(53, 187, 23);
+padding:40px;
+border-radius:10px;
+text-align:center;
+}
+
+/* Meal Buttons */
+.meal-buttons button{
+padding:10px 20px;
+margin:10px;
+border:none;
+background:#28a745;
+color:white;
+cursor:pointer;
+border-radius:6px;
+font-size:16px;
+}
+
+.meal-buttons button:hover{
+background:#1e7e34;
+}
+
+/* Food Section */
+.food-container{
+display:none;
+margin-top:25px;
+}
+
+/* Food Box */
+.food{
+display:inline-block;
+margin:15px;
+text-align:center;
+}
+
+/* Food Image */
+.food img{
+width:120px;
+height:120px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* Food Name */
+.food-name{
+display:none;
+font-weight:bold;
+margin-top:5px;
+}
+
+/* Back Button */
+.back-btn{
+margin-top:30px;
+padding:10px 15px;
+background:#111;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.back-btn:hover{
+background:#333;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Vegetarian Food Plan</h2>
+
+<div class="meal-buttons">
+<button onclick="showMeal('breakfast')">Breakfast</button>
+<button onclick="showMeal('lunch')">Lunch</button>
+<button onclick="showMeal('snacks')">Snacks</button>
+<button onclick="showMeal('dinner')">Dinner</button>
+</div>
+
+<!-- Breakfast -->
+<div id="breakfast" class="food-container">
+
+<div class="food">
+<img src="images/vegbreak.png" onclick="showName(this)">
+<p class="food-name">Oats</p>
+</div>
+
+
+</div>
+
+<!-- Lunch -->
+<div id="lunch" class="food-container">
+
+<div class="food">
+<img src="images/veglunch.png" onclick="showName(this)">
+<p class="food-name">Brown Rice</p>
+</div>
+
+</div>
+
+<!-- Snacks -->
+<div id="snacks" class="food-container">
+
+<div class="food">
+<img src="images/vegsnack.png" onclick="showName(this)">
+<p class="food-name">Sprouts</p>
+</div>
+
+</div>
+
+<!-- Dinner -->
+<div id="dinner" class="food-container">
+
+<div class="food">
+<img src="images/vegdinner.png" onclick="showName(this)">
+<p class="food-name">Chapati</p>
+</div>
+
+</div>
+
+<button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+</div>
+
+<script>
+
+/* Show selected meal section */
+function showMeal(meal){
+
+let sections=document.querySelectorAll(".food-container");
+
+sections.forEach(function(sec){
+sec.style.display="none";
+});
+
+document.getElementById(meal).style.display="block";
+
+}
+
+/* Show food name */
+function showName(img){
+
+let name=img.nextElementSibling;
+
+if(name.style.display==="block"){
+name.style.display="none";
+}
+else{
+name.style.display="block";
+}
+
+}
+
+function goBack(){
+window.location.href="dietplan.html";
+}
+
+</script>
+
+</body>
+</html>
+```

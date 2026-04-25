@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gym Workout Diet Plan</title>
+
+<style>
+
+/* Page Reset */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* Body Style */
+body{
+font-family: Arial;
+color: rgba(93, 6, 243, 0.8);
+text-align:center;
+background-image:url("images/bg1.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+min-height:100vh;
+}
+
+.back-btn{
+margin-top:30px;
+padding:10px 15px;
+background:#111;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.back-btn:hover{
+background:#333;
+}
+
+/* Page Title */
+h1{
+margin-top:40px;
+font-size:36px;
+}
+
+/* Package Container */
+.package-container{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+/* Package Cards */
+.package{
+background:rgba(12,212,39,0.9);
+padding:20px;
+border-radius:10px;
+width:250px;
+transition:0.3s;
+}
+
+/* Hover Effect */
+.package:hover{
+transform:scale(1.05);
+}
+
+/* Package Image */
+.package img{
+width:100%;
+height:150px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* Food Items Container */
+.items{
+display:none;
+margin-top:20px;
+}
+
+/* Food Box */
+.food{
+display:inline-block;
+margin:10px;
+}
+
+/* Food Image */
+.food img{
+width:70px;
+height:70px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* Food Name */
+.food-name{
+display:none;
+color:rgb(226, 159, 14);
+font-size:14px;
+margin-top:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🏋 Gym Workout Diet Plan</h1>
+
+<div class="package-container">
+
+<!-- Weight Loss -->
+<div class="package">
+
+<a href="weightloss.html">
+<img src="images/weightloss.jpg">
+</a>
+
+<h3>Weight Loss Plan</h3>
+
+</div>
+
+
+<!-- Muscle Gain -->
+<div class="package">
+
+<a href="musclegain.html">
+<img src="images/musclegain.jpg">
+</a>
+
+<h3>muscle gain Plan</h3>
+
+</div>
+
+
+<!-- Vegetarian -->
+<div class="package">
+
+<a href="vegetarian.html">
+<img src="images/veg.jpg">
+</a>
+
+<h3>Vegetarian Plan</h3>
+
+</div>
+
+</div>
+
+<!-- Back Button -->
+<div style="margin-top:15px;">
+   <button class="back-btn" onclick="goBack()">⬅ Back</button>
+</div>
+<script>
+    function goBack(){
+window.location.href="home.html";
+}
+</script>
+
+</body>
+</html>

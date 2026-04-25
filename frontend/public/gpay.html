@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GPay Payment</title>
+<style>
+body {
+    text-align:center;
+    font-family:Arial;
+    padding:50px;
+    background:#7ac7f3;
+}
+
+.qr-box {
+    background:white;
+    padding:30px;
+    display:inline-block;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+img {
+    width:300px;
+}
+
+button {
+    padding:10px 20px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:hover {
+    background:darkgreen;
+}
+</style>
+</head>
+<body>
+
+<div class="qr-box">
+    <h2>Scan QR Code to Pay</h2>
+
+    <!-- Working QR Generator -->
+    <img src="images/QR code.png" alt="GPay QR Code">
+    <br>
+
+    <button onclick="paymentDone()">Payment Done</button>
+</div>
+
+<script>
+function paymentDone(){
+
+    let booking = JSON.parse(localStorage.getItem("pendingBooking"));
+
+    if (booking) {
+
+        booking.paymentMethod = "GPay";
+        booking.status = "Paid";
+
+        localStorage.setItem("confirmedBooking", JSON.stringify(booking));
+        localStorage.removeItem("pendingBooking");
+    }
+
+    // ✅ Show Success Message
+    alert("✅ Payment Successful!\n🎉 Booking Confirmed Successfully!");
+
+    // ✅ Redirect to Invoice Page
+    window.location.href = "invoice.html";
+}
+</script>
+
+</body>
+</html>

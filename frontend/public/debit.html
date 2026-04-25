@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Debit Card Payment</title>
+<style>
+body{
+font-family:Arial;
+padding:50px;
+text-align:center;
+background-color: darkcyan;
+}
+
+input{
+padding:8px;
+margin:8px;
+width:250px;
+}
+
+button{
+padding:10px;
+background:blue;
+color:white;
+border:none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Debit Card Payment</h2>
+
+<input type="text" placeholder="Card Number"><br>
+<input type="text" placeholder="Card Holder Name"><br>
+<input type="text" placeholder="MM/YY"><br>
+<input type="text" placeholder="CVV"><br>
+
+<button onclick="paymentDone()">Pay Now</button>
+<div style="margin-top:15px;">
+    <button type="button" onclick="window.location.href='home.html'">⬅ Back</button>
+</div>
+
+<script>
+function paymentDone(){
+
+    alert("Payment Successful!");
+
+    let booking = JSON.parse(localStorage.getItem("pendingBooking"));
+
+    if (booking) {
+
+        booking.paymentMethod = "Debit Card";
+        booking.status = "Paid";
+
+        localStorage.setItem("confirmedBooking", JSON.stringify(booking));
+        localStorage.removeItem("pendingBooking");
+    }
+
+    window.location.href = "invoice.html";
+}
+</script>
+
+</body>
+</html>

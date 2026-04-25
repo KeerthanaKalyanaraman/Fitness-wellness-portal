@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Muscle Gain Plan</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background-image:url("images/muscle.jpg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+min-height:100vh;
+min-height:100vh;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+top:0;
+left:0;
+}
+
+.container{
+position:relative;
+max-width:900px;
+margin:50px auto;
+background:rgb(186, 101, 15);
+padding:40px;
+border-radius:10px;
+text-align:center;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+/* Meal buttons */
+.meal-buttons button{
+padding:10px 20px;
+margin:10px;
+border:none;
+background:#ff6a00;
+color:white;
+cursor:pointer;
+border-radius:5px;
+font-size:16px;
+}
+
+.meal-buttons button:hover{
+background:#e85b00;
+}
+
+/* Food display */
+.food-container{
+display:none;
+margin-top:20px;
+}
+
+.food{
+display:inline-block;
+margin:15px;
+}
+
+.food img{
+width:120px;
+height:120px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.food-name{
+display:none;
+font-weight:bold;
+margin-top:5px;
+}
+
+button.back{
+margin-top:20px;
+padding:10px 15px;
+background:#111;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Muscle Gain Food Plan</h2>
+
+<div class="meal-buttons">
+<button onclick="showMeal('breakfast')">Breakfast</button>
+<button onclick="showMeal('lunch')">Lunch</button>
+<button onclick="showMeal('snacks')">Snacks</button>
+<button onclick="showMeal('dinner')">Dinner</button>
+</div>
+
+<!-- Breakfast -->
+<div id="breakfast" class="food-container">
+
+<div class="food">
+<img src="images/m1.png" onclick="showName(this)">
+<p class="food-name">Eggs</p>
+</div>
+
+</div>
+
+<!-- Lunch -->
+<div id="lunch" class="food-container">
+
+<div class="food">
+<img src="images/lunch.png" onclick="showName(this)">
+<p class="food-name">Grilled Chicken</p>
+</div>
+
+</div>
+
+<!-- Snacks -->
+<div id="snacks" class="food-container">
+
+<div class="food">
+<img src="images/snacks.png" onclick="showName(this)">
+<p class="food-name">Banana</p>
+</div>
+</div>
+
+<!-- Dinner -->
+<div id="dinner" class="food-container">
+
+<div class="food">
+<img src="images/dinner.png" onclick="showName(this)">
+<p class="food-name">Paneer</p>
+</div>
+
+
+</div>
+
+<button class="back" onclick="goBack()">⬅ Back</button>
+
+</div>
+
+<script>
+
+/* Show selected meal */
+function showMeal(meal){
+
+let sections=document.querySelectorAll(".food-container");
+
+sections.forEach(function(sec){
+sec.style.display="none";
+});
+
+document.getElementById(meal).style.display="block";
+
+}
+
+/* Show food name */
+function showName(img){
+
+let name=img.nextElementSibling;
+
+if(name.style.display==="block"){
+name.style.display="none";
+}
+else{
+name.style.display="block";
+}
+
+}
+
+function goBack(){
+window.location.href="dietplan.html";
+}
+
+</script>
+
+</body>
+</html>
+```

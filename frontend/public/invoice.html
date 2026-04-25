@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment Invoice</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: rgb(20, 20, 111);
+    padding:40px;
+}
+
+.invoice-box{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid #eee;
+    padding-bottom:10px;
+}
+
+.logo{
+    width:100px;
+}
+
+h1{
+    margin:0;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+
+.total{
+    font-weight:bold;
+    font-size:18px;
+}
+
+.status{
+    color:green;
+    font-weight:bold;
+}
+
+.print-btn{
+    margin-top:20px;
+    padding:10px 20px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.print-btn:hover{
+    background:#0056b3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="invoice-box" id="invoiceContent">
+
+    <div class="header">
+        <img src="images/logo.png" class="logo">
+        <h1>Fitness Training Invoice</h1>
+    </div>
+
+    <p><strong>Invoice ID:</strong> <span id="invoiceId"></span></p>
+    <p><strong>Date:</strong> <span id="invoiceDate"></span></p>
+    <p><strong>Status:</strong> <span class="status">Payment Successful</span></p>
+
+    <h3>User Details</h3>
+    <table>
+        <tr><td>Name</td><td id="name"></td></tr>
+        <tr><td>Email</td><td id="email"></td></tr>
+        <tr><td>Phone</td><td id="phone"></td></tr>
+        <tr><td>Age</td><td id="age"></td></tr>
+        <tr><td>Gender</td><td id="gender"></td></tr>
+        <tr><td>Address</td><td id="address"></td></tr>
+        <tr><td>Goal</td><td id="goal"></td></tr>
+    </table>
+
+    <h3>Package Details</h3>
+    <table>
+        <tr><td>Workout Plan</td><td id="workout"></td></tr>
+        <tr><td>Months</td><td id="months"></td></tr>
+        <tr><td>Payment Method</td><td id="payment"></td></tr>
+        <tr><td>Subtotal</td><td>₹ <span id="subtotal"></span></td></tr>
+        <tr><td>GST (18%)</td><td>₹ <span id="gst"></span></td></tr>
+        <tr class="total"><td>Grand Total</td><td>₹ <span id="grandTotal"></span></td></tr>
+    </table>
+
+    <button class="print-btn" onclick="downloadInvoice()">
+        Download Invoice (PDF)
+    </button>
+
+    <button type="button" onclick="window.location.href='home.html'">⬅ Back</button>
+
+</div>
+
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+
+/* ✅ GET CURRENT BOOKING (FIXED) */
+let booking = JSON.parse(localStorage.getItem("confirmedBooking"));
+
+/* 🔁 FALLBACK (if not found, take latest from bookings[]) */
+if(!booking){
+    let allBookings = JSON.parse(localStorage.getItem("bookings")) || [];
+    booking = allBookings[allBookings.length - 1]; // latest booking
+}
+
+if(booking){
+
+    /* Invoice ID */
+    document.getElementById("invoiceId").innerText =
+        "INV-" + Math.floor(Math.random() * 100000);
+
+    /* Date */
+    document.getElementById("invoiceDate").innerText =
+        new Date().toLocaleDateString();
+
+    /* USER DETAILS */
+    document.getElementById("name").innerText = booking.name;
+    document.getElementById("email").innerText = booking.email;
+    document.getElementById("phone").innerText = booking.phone;
+    document.getElementById("age").innerText = booking.age;
+    document.getElementById("gender").innerText = booking.gender;
+    document.getElementById("address").innerText = booking.address;
+    document.getElementById("goal").innerText = booking.goal;
+
+    /* PACKAGE */
+    document.getElementById("workout").innerText = booking.workout;
+    document.getElementById("months").innerText = booking.months;
+    document.getElementById("payment").innerText = booking.paymentMethod;
+
+    /* CALCULATIONS */
+    let subtotal = parseFloat(booking.total) || 0;
+    let gst = subtotal * 0.18;
+    let grandTotal = subtotal + gst;
+
+    document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+    document.getElementById("gst").innerText = gst.toFixed(2);
+    document.getElementById("grandTotal").innerText = grandTotal.toFixed(2);
+
+    /* ✅ CLEAR OLD DATA (IMPORTANT FIX) */
+    localStorage.removeItem("confirmedBooking");
+
+}else{
+    alert("No booking found!");
+}
+
+/* PDF DOWNLOAD */
+async function downloadInvoice() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const invoice = document.getElementById("invoiceContent");
+
+    await doc.html(invoice, {
+        callback: function (doc) {
+            doc.save("Fitness_Invoice.pdf");
+        },
+        x: 10,
+        y: 10
+    });
+}
+
+</script>
+
+</body>
+</html>

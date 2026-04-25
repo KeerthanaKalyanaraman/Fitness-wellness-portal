@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Welcome to Fitness Dashboard 💪</h1>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+<script>
+
+    // Page protection
+    if (localStorage.getItem("userLoggedIn") !== "true") {
+        window.location.replace("index.html");
+    }
+
+   function logout() {
+
+    localStorage.removeItem("userLoggedIn");
+    localStorage.removeItem("userEmail");
+
+    alert("Logout Successfully!");
+
+    window.location.href = "index.html";
+
+}
+</script>
+
+</body>
+</html>

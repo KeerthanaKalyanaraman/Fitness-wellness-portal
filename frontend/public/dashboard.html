@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fitness Training Booking</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url("images/workimg.png");
+            background-size: cover;
+            min-height: 30vh;
+            position: relative;
+            animation: bgZoom 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes bgZoom {
+            0% { background-size: 100%; }
+            100% { background-size: 120%; }
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+           background: rgba(0,0,0,0.6);
+            z-index: 0;
+        }
+
+        /* NAVBAR */
+        .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #000; /* solid black for clarity */
+    padding: 12px 40px;  /* extra side spacing */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+.navbar {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+
+        .navbar h2 {
+            color: white;
+            margin: 0;
+        }
+        .nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+
+
+        .nav-buttons button {
+            margin-left: 10px;
+            padding: 6px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .home-btn { background: #28a745; color: white; }
+        .diet-btn { background: #007bff; color: white; }
+        .logout-btn { background: red; color: white; }
+
+        .overlay {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 900px;
+            margin: 120px auto 40px;
+        }
+
+       .card {
+
+    background: linear-gradient(to right, #ec9b05, #fddb6a);
+ padding: 95px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    min-height: 7px;   /* Increase height */
+}
+
+
+
+        input, select, textarea {
+            width: 95%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #070707e0;
+        }
+
+        .price-box {
+            background: #f3f3f3;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .save-btn {
+            padding: 10px 15px;
+            background: #3528a7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #218838;
+        }
+        .payment-section {
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.payment-section input,
+.payment-section select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.payment-section button {
+    background: #28a745;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.payment-section button:hover {
+    background: #218838;
+}
+    </style>
+</head>
+
+<body>
+    
+
+<div class="navbar">
+    <h2>💪 Wellnest Gym Training Packages</h2>
+
+</div>
+
+<div class="overlay">
+    <div class="card">
+        <h3>Book Your Workout Package</h3>
+
+        <form id="bookingForm">
+
+            <!-- USER DETAILS -->
+            <input type="text" id="nameInput" placeholder="Full Name" required>
+            <input type="email" id="emailInput" placeholder="Email Address" required>
+            <input type="tel" id="phoneInput" placeholder="Phone Number" required>
+            <input type="text" id="ageInput" placeholder="Age" required>
+
+            <select id="genderInput" required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <textarea id="addressInput" placeholder="Address" required></textarea>
+
+            <select id="goalInput" required>
+                <option value="">Select Fitness Goal</option>
+                <option>Weight Loss</option>
+                <option>Muscle Gain</option>
+                <option>General Fitness</option>
+                <option>Body Toning</option>
+            </select>
+
+            <!-- WORKOUT PACKAGE -->
+            <select id="workoutInput" required>
+                <option value="">Select Workout Type</option>
+                <option value="500">Walking - ₹500 / Month</option>
+                <option value="1000">Running - ₹1000 / Month</option>
+                <option value="1500">Cycling - ₹1500 / Month</option>
+                <option value="2000">Yoga - ₹2000 / Month</option>
+                <option value="3000">Gym Training - ₹3000 / Month</option>
+                <option value="2500">Swimming - ₹2500 / Month</option>
+                <option value="3500">HIIT - ₹3500 / Month</option>
+            </select>
+
+            <input type="number" id="monthsInput" placeholder="Number of Months" required>
+
+            <div class="price-box">
+                Total Amount: ₹ <span id="totalPrice">0</span>
+            </div>
+            
+
+            <button type="button" onclick="showPayment()">Payment</button>
+            <!-- PAYMENT SECTION -->
+<div class="payment-section" id="paymentSection" style="display:none; margin-top:20px;">
+
+    <h3>Select Payment Method</h3>
+
+    <select id="paymentDropdown" onchange="redirectPayment()">
+        <option value="">-- Select Payment Method --</option>
+        <option value="gpay">GPay</option>
+        <option value="debit">Debit Card</option>
+        <option value="credit">Credit Card</option>
+    </select>
+
+</div>
+
+    <!-- CARD DETAILS -->
+    <div id="cardDetails" style="display:none; margin-top:10px;">
+        <input type="text" placeholder="Card Number" id="cardNumber">
+        <input type="text" placeholder="Card Holder Name">
+        <input type="text" placeholder="MM/YY">
+        <input type="text" placeholder="CVV">
+    </div>
+
+    <!-- UPI DETAILS -->
+    <div id="upiDetails" style="display:none; margin-top:10px;">
+        <input type="text" placeholder="Enter UPI ID" id="upiId">
+    </div>
+
+    
+
+    <p id="paymentMessage" style="color:green; font-weight:bold;"></p>
+</div>
+        </form>
+    </div>
+</div>
+<script>
+
+const workoutInput = document.getElementById("workoutInput");
+const monthsInput = document.getElementById("monthsInput");
+const totalPrice = document.getElementById("totalPrice");
+const bookingForm = document.getElementById("bookingForm");
+
+/* PREVENT FORM SUBMIT */
+bookingForm.addEventListener("submit", function(e){
+    e.preventDefault();
+});
+
+/* CALCULATE TOTAL */
+function calculateTotal() {
+    let price = parseInt(workoutInput.value) || 0;
+    let months = parseInt(monthsInput.value) || 0;
+    totalPrice.textContent = price * months;
+    saveTemporaryData();
+}
+
+workoutInput.addEventListener("change", calculateTotal);
+monthsInput.addEventListener("input", calculateTotal);
+
+/* AUTO SAVE */
+const inputs = bookingForm.querySelectorAll("input, select, textarea");
+
+inputs.forEach(input => {
+    input.addEventListener("input", saveTemporaryData);
+});
+
+/* SAVE TEMP DATA */
+function saveTemporaryData() {
+
+    const tempBooking = {
+        name: nameInput.value,
+        email: emailInput.value,
+        phone: phoneInput.value,
+        age: ageInput.value,
+        gender: genderInput.value,
+        address: addressInput.value,
+        goal: goalInput.value,
+        workout: workoutInput.options[workoutInput.selectedIndex]?.text || "",
+        months: monthsInput.value,
+        total: totalPrice.textContent
+    };
+
+    localStorage.setItem("pendingBooking", JSON.stringify(tempBooking));
+}
+
+/* LOAD SAVED DATA */
+window.onload = function() {
+
+    const saved = JSON.parse(localStorage.getItem("pendingBooking"));
+
+    if (saved) {
+        nameInput.value = saved.name || "";
+        emailInput.value = saved.email || "";
+        phoneInput.value = saved.phone || "";
+        ageInput.value = saved.age || "";
+        genderInput.value = saved.gender || "";
+        addressInput.value = saved.address || "";
+        goalInput.value = saved.goal || "";
+        monthsInput.value = saved.months || "";
+        totalPrice.textContent = saved.total || "0";
+    }
+};
+
+/* SHOW PAYMENT */
+function showPayment() {
+
+    if (totalPrice.textContent === "0") {
+        alert("Please select workout and months first");
+        return;
+    }
+
+    document.getElementById("paymentSection").style.display = "block";
+}
+
+/* FINAL SAVE + REDIRECT */
+function redirectPayment() {
+
+    let method = document.getElementById("paymentDropdown").value;
+
+    if (!method) {
+        alert("Please select payment method");
+        return;
+    }
+
+    const finalBooking = JSON.parse(localStorage.getItem("pendingBooking"));
+
+    if (!finalBooking) {
+        alert("No booking data found!");
+        return;
+    }
+
+    /* ADD PAYMENT INFO */
+    finalBooking.paymentMethod = method.toUpperCase();
+    finalBooking.status = "Paid";
+
+    /* SAVE TO BOOKINGS */
+    let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    bookings.push(finalBooking);
+
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+
+    /* CLEAR TEMP DATA */
+    localStorage.removeItem("pendingBooking");
+
+    alert("Payment Successful! Booking Confirmed ✅");
+
+    /* REDIRECT */
+    if (method === "gpay") {
+        window.location.href = "gpay.html";
+    }
+    else if (method === "debit") {
+        window.location.href = "debit.html";
+    }
+    else if (method === "credit") {
+        window.location.href = "credit.html";
+    }
+}
+
+</script>
+</body>
+</html>

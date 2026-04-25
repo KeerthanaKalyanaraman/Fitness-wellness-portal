@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness & Wellness Portal</title>
+
+<style>
+    body{
+        background: url("images/bg.jpg");
+    }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("https://images.unsplash.com/photo-1558611848-73f7eb4001ab") no-repeat center center/cover;
+    position:relative;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    position:absolute;
+    width:100%;
+    top:0;
+    color:#f1f1ea;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ff3c3c;
+}
+
+/* HERO CONTENT */
+.hero-content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:60px;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.btn{
+    padding:12px 30px;
+    background:#ff3c3c;
+    color:white;
+    border:none;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:white;
+    color:#ff3c3c;
+}
+
+/* SECTION BELOW HERO */
+.section{
+    padding:80px 10%;
+    text-align:center;
+}
+
+.section h2{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.section p{
+    max-width:700px;
+    margin:auto;
+    color:#555;
+}
+@keyframes zoomBg{
+    0%{ transform:scale(1); }
+    100%{ transform:scale(1.1); }
+}
+
+/* Floating Light Animation */
+@keyframes floatLights{
+    0%{ transform:translateY(0px); }
+    100%{ transform:translateY(-20px); }
+}
+.nav-links a {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    margin-left: 20px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    background: #222;
+    transition: transform 1.5s ease, background 0.3s ease;
+}
+
+.nav-links a:hover {
+    transform: rotateY(50deg);
+    transform: rotateX(50deg);
+    background: #51c5dc;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+
+    <div class="navbar">
+        <div class="logo">WELCOME TO OUR GYM</div>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            
+            <a href="dashboard.html">Workout Packages</a>
+           
+            <a href="contact.html">Contact</a>
+    
+            <a href="logout.html">Logout</a>
+        </div>
+    </div>
+
+    <div class="hero-content">
+        <h1>WELLNEST FITNESS GYM</h1>
+        <p>Transform Your Body with Scientific Diet & Training Plans</p>
+        <button class="btn" onclick="location.href='dietplan.html'">
+            Explore Plans
+        </button>
+    </div>
+
+</div>
+
+</body>
+</html>
